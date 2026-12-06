@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum - Rizan Oesvan Idrati</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        img.placeholder-box {
+            border: 2px dashed #adb5bd !important;
+            background-color: #f8f9fa;
+            padding: 0.5rem;
+            min-height: 150px;
+            max-height: 600px;
+            object-fit: contain;
+        }
+        .code-window {
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            text-align: left;
+        }
+        .code-header {
+            background: #2d2d2d;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .code-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .code-header .red { background: #ff5f56; }
+        .code-header .yellow { background: #ffbd2e; }
+        .code-header .green { background: #27c93f; }
+        .code-header .code-title {
+            color: #b8b8b8;
+            font-size: 0.8rem;
+            font-family: Consolas, Menlo, monospace;
+            margin-left: 8px;
+        }
+        .code-window pre {
+            margin: 0;
+            max-height: 520px;
+            overflow: auto;
+        }
+        .code-window pre code {
+            display: block;
+            color: #d4d4d4;
+            padding: 16px 18px;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            font-family: Consolas, Menlo, monospace;
+            background: #1e1e1e;
+        }
+        p code {
+            color: #c7254e;
+            background: #f9f2f4;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-code-square"></i> Rizan Oesvan Idrati
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portofolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5 mt-5">
+
+        <div class="mb-4">
+            <a href="portofolio.html" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Kembali ke Portofolio
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+
+                    <div class="text-center mb-5">
+                        <span class="badge bg-info text-dark mb-2">Laporan Praktikum</span>
+                        <h1 class="fw-bold">Laporan Praktikum Aplikasi Mobile: Local Storage dan Database
+                            pada Aplikasi ResepKu</h1>
+                    </div>
+
+<h4 class="fw-bold text-primary border-bottom pb-2 mt-5">1. Pendahuluan</h4>
+<p class="text-justify mb-4">Praktikum kesembilan Aplikasi Mobile ini membahas penyimpanan data lokal pada aplikasi ResepKu. Sebelumnya, pilihan mode gelap, tampilan grid, dan daftar resep favorit hanya disimpan di memori, sehingga semuanya kembali ke kondisi awal setiap kali aplikasi ditutup. Pada praktikum ini data tersebut disimpan langsung di perangkat agar tetap ada ketika aplikasi dibuka kembali.</p>
+<p class="text-justify mb-4">Penyimpanan dilakukan dengan dua cara sesuai jenis datanya. Pengaturan yang berupa nilai kecil seperti mode gelap dan tampilan grid disimpan dengan SharedPreferencesAsync dalam bentuk pasangan key dan value. Sementara itu, resep favorit disimpan di database SQLite menggunakan package sqflite, karena setiap favorit berisi data resep lengkap yang perlu dibaca, ditambah, diubah, dan dihapus. Praktikum ini juga menerapkan migrasi tabel dari versi 1 ke versi 2 untuk menambah fitur catatan pribadi tanpa menghapus favorit yang sudah tersimpan, serta pengujian kode penyimpanan tanpa emulator menggunakan SharedPreferences di memori dan sqflite_common_ffi.</p>
+<div class="mb text-justify"><h5 class="fw-bold mb-3 mt-4">Tujuan Praktikum:</h5><ul><li>Mahasiswa mampu menyimpan dan membaca pengaturan aplikasi (mode gelap dan tampilan grid) dengan SharedPreferencesAsync.</li><li>Mahasiswa mampu membuat tabel SQLite dan menerapkan operasi Create, Read, dan Delete untuk resep favorit.</li><li>Mahasiswa mampu menambah operasi Update (catatan pribadi) beserta migrasi tabel dari versi 1 ke versi 2 tanpa menghapus data.</li><li>Mahasiswa mampu menguji kode penyimpanan tanpa emulator dengan SharedPreferences di memori dan sqflite_common_ffi.</li></ul></div>
+<div class="mt-4 mb-3"><a href="https://github.com/RIZ4N/2411531010_KelasB_AppMob_ResepKu/tree/praktikum-9" target="_blank" class="btn btn-dark btn-sm"><i class="bi bi-github"></i> View Repository</a></div>
+<h4 class="fw-bold text-primary border-bottom pb-2 mt-5">2. Langkah Kerja</h4>
+<h5 class="fw-bold text-secondary mt-5">Bagian A: Pengaturan dengan SharedPreferencesAsync</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A.1 Memasang shared_preferences</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">Terminal</span></div><pre><code class="language-bash">flutter pub add shared_preferences</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Menambahkan Package shared_preferences</span>
+<p class="text-justify mb-4">Package shared_preferences ditambahkan untuk menyimpan data kecil berbentuk key dan value di perangkat. Karena package ini merupakan plugin yang memiliki kode native Android, aplikasi perlu dihentikan lalu dijalankan ulang setelah pemasangan. Hot reload maupun hot restart tidak cukup dan akan menghasilkan MissingPluginException.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A.2 SettingsProvider</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/settings_provider.dart</span></div><pre><code class="language-dart">import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Pengaturan aplikasi yang disimpan di HP dengan SharedPreferencesAsync.
+class SettingsProvider extends ChangeNotifier {
+  SettingsProvider({SharedPreferencesAsync? prefs})
+      : _prefs = prefs ?? SharedPreferencesAsync();
+
+  static const keyGrid = 'is_grid';
+  static const keyDark = 'is_dark';
+
+  final SharedPreferencesAsync _prefs;
+
+  // Nilai saat ini disimpan di field agar build() dapat membacanya tanpa await
+  bool _isGrid = false;
+  bool _isDark = false;
+
+  bool get isGrid =&gt; _isGrid;
+  bool get isDark =&gt; _isDark;
+  ThemeMode get themeMode =&gt; _isDark ? ThemeMode.dark : ThemeMode.light;
+
+  /// Dipanggil sekali di main, sebelum runApp.
+  Future&lt;void&gt; load() async {
+    // null berarti key belum pernah disimpan (pembukaan pertama)
+    _isGrid = await _prefs.getBool(keyGrid) ?? false;
+    _isDark = await _prefs.getBool(keyDark) ?? false;
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; setGrid(bool value) async {
+    _isGrid = value;
+    notifyListeners(); // tampilan berubah lebih dulu
+    await _prefs.setBool(keyGrid, value); // lalu disimpan
+  }
+
+  Future&lt;void&gt; setDark(bool value) async {
+    _isDark = value;
+    notifyListeners();
+    await _prefs.setBool(keyDark, value);
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: SettingsProvider</span>
+<p class="text-justify mb-4">SettingsProvider merupakan ChangeNotifier yang mengelola dua pengaturan, yaitu tampilan grid dan mode gelap. Objek SharedPreferencesAsync dapat diberikan dari luar melalui constructor, atau dibuat sendiri apabila kosong, sehingga provider ini mudah diuji. Nama key ditulis sekali sebagai konstanta keyGrid dan keyDark agar tidak terjadi salah ketik. Nilai pengaturan disimpan pada field _isGrid dan _isDark, sehingga build() dapat membacanya secara langsung tanpa await, dan getter themeMode mengubah nilai boolean menjadi ThemeMode untuk MaterialApp.</p>
+<p class="text-justify mb-4">Method load membaca nilai dari penyimpanan saat aplikasi dibuka. Pada pembukaan pertama, key belum pernah disimpan sehingga getBool mengembalikan null, dan operator ?? memberi nilai bawaan false. Method setGrid dan setDark memanggil notifyListeners terlebih dahulu agar tampilan langsung berubah, baru kemudian menyimpan nilai baru dengan setBool.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A.3 Memuat Pengaturan di main</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/main.dart</span></div><pre><code class="language-dart">Future&lt;void&gt; main() async {
+  // Wajib sebelum memakai plugin di dalam main
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final settings = SettingsProvider();
+  await settings.load();
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider(create: (context) =&gt; FavoriteProvider()),
+        // Provider biasa: RecipeService tidak berubah, jadi tidak perlu notifyListeners
+        Provider(
+          create: (context) =&gt; RecipeService(),
+          dispose: (context, service) =&gt; service.close(),
+        ),
+      ],
+      child: const ResepKuApp(),
+    ),
+  );
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: main yang Memuat Pengaturan Sebelum runApp</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/main.dart</span></div><pre><code class="language-dart">  @override
+  Widget build(BuildContext context) {
+    final themeMode = context.watch&lt;SettingsProvider&gt;().themeMode;
+
+    return MaterialApp(
+      title: 'ResepKu',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        fontFamily: 'Poppins', // didaftarkan di pubspec.yaml
+      ),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        brightness: Brightness.dark,
+        fontFamily: 'Poppins',
+      ),
+      themeMode: themeMode,
+      builder: (context, child) =&gt; IdentityFooter(child: child!), // footer NIM &amp; nama
+      home: const HomePage(),
+    );
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: themeMode dari SettingsProvider pada MaterialApp</span>
+<p class="text-justify mb-4">Fungsi main diubah menjadi async agar pengaturan dapat dibaca sebelum runApp dipanggil, sehingga tampilan pertama sudah memakai tema yang benar tanpa sempat berkedip terang. WidgetsFlutterBinding.ensureInitialized() wajib dipanggil terlebih dahulu karena plugin digunakan sebelum runApp. Objek SettingsProvider yang sudah dibuat di main didaftarkan dengan ChangeNotifierProvider.value. ThemeProvider yang sebelumnya digunakan untuk mode gelap dihapus, karena perannya kini digantikan SettingsProvider yang juga menyimpan pilihan tersebut di perangkat. MaterialApp membaca themeMode dari SettingsProvider dengan context.watch untuk memilih theme atau darkTheme.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A.4 Tampilan Grid dari SettingsProvider</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/home_page.dart (potongan)</span></div><pre><code class="language-dart">  Widget build(BuildContext context) {
+    // Pilihan tampilan kini dibaca dari SettingsProvider (tersimpan di HP)
+    final settings = context.watch&lt;SettingsProvider&gt;();
+    final isGrid = settings.isGrid;</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Membaca isGrid dari SettingsProvider</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/home_page.dart (actions AppBar)</span></div><pre><code class="language-dart">          IconButton(
+            tooltip: isGrid ? 'Tampilan list' : 'Tampilan grid',
+            icon: Icon(isGrid ? Icons.view_list : Icons.grid_view),
+            // tidak perlu setState: setGrid memanggil notifyListeners
+            onPressed: () =&gt; settings.setGrid(!isGrid),
+          ),</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Tombol Tampilan Grid</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/home_page.dart (title AppBar)</span></div><pre><code class="language-dart">        title: Row(
+          children: [
+            Image.asset('assets/images/logo.png', height: 32),
+            const SizedBox(width: 8),
+            // Flexible: judul boleh mengecil bila AppBar penuh tombol (layar 360 dp)
+            const Flexible(
+              child: Text('ResepKu', overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Judul AppBar dengan Flexible</span>
+<p class="text-justify mb-4">Field _isGrid pada _HomePageState dihapus, karena pilihan tampilan kini dibaca dari SettingsProvider melalui context.watch di awal method build. Tombol tampilan grid memanggil settings.setGrid tanpa setState, karena setGrid sudah memanggil notifyListeners yang membuat HomePage dibangun ulang. Teks judul ResepKu dibungkus Flexible agar dapat mengecil ketika AppBar berisi empat tombol pada layar selebar 360 dp, sehingga tidak terjadi overflow. Bagian child RefreshIndicator juga diubah agar memakai isGrid dari provider.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A.5 Halaman Pengaturan</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/settings_page.dart</span></div><pre><code class="language-dart">class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch&lt;SettingsProvider&gt;();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pengaturan')),
+      body: ListView(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode_outlined),
+            title: const Text('Mode gelap'),
+            value: settings.isDark,
+            onChanged: settings.setDark,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.grid_view),
+            title: const Text('Tampilan grid'),
+            subtitle: const Text('Daftar resep ditampilkan dalam dua kolom'),
+            value: settings.isGrid,
+            onChanged: settings.setGrid,
+          ),
+          const Divider(),
+          const ListTile(
+            leading: Icon(Icons.info_outline),
+            title: Text('Pengaturan tersimpan di HP'),
+            subtitle: Text('Pilihan tetap ada walaupun aplikasi ditutup.'),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: SettingsPage dengan SettingsProvider</span>
+<p class="text-justify mb-4">Halaman Pengaturan berisi dua SwitchListTile, yaitu Mode gelap dan Tampilan grid, yang nilainya dibaca dari SettingsProvider. Method setDark dan setGrid langsung diberikan ke parameter onChanged, sehingga setiap kali switch digeser, tampilan berubah dan nilainya tersimpan di perangkat. Di bawahnya terdapat keterangan bahwa pengaturan tetap ada walaupun aplikasi ditutup.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">Checkpoint 1</h5>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint1_pengaturan.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 1: Halaman Pengaturan"><span class="text-muted small d-block mt-1">Checkpoint 1: Halaman Pengaturan</span></div>
+<p class="text-justify mb-4">Halaman Pengaturan menampilkan switch Mode gelap dalam keadaan aktif sehingga seluruh aplikasi tampil dengan tema gelap, beserta switch Tampilan grid dan keterangan bahwa pengaturan tersimpan di HP.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint1_home_grid.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 1: Home dalam Mode Gelap dengan Tampilan Grid Setelah Dibuka Ulang"><span class="text-muted small d-block mt-1">Checkpoint 1: Home dalam Mode Gelap dengan Tampilan Grid Setelah Dibuka Ulang</span></div>
+<p class="text-justify mb-4">Setelah aplikasi ditutup sepenuhnya dari Recent apps lalu dibuka kembali, halaman Home langsung tampil dengan tema gelap dan tampilan grid. Hal ini menunjukkan bahwa kedua pengaturan berhasil dibaca kembali dari SharedPreferencesAsync sebelum tampilan pertama dibuat.</p>
+</div>
+<h5 class="fw-bold text-secondary mt-5">Bagian B: Favorit Tersimpan di SQLite (Versi 1)</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.1 Memasang sqflite dan path</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">Terminal</span></div><pre><code class="language-bash">flutter pub add sqflite path</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Menambahkan Package sqflite dan path</span>
+<p class="text-justify mb-4">Package sqflite digunakan untuk mengakses database SQLite di perangkat, sedangkan package path digunakan untuk menggabungkan folder dan nama file database dengan pemisah yang benar. Setelah pemasangan, aplikasi dihentikan lalu dijalankan ulang karena sqflite juga merupakan plugin.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.2 Recipe.toJson</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/models/recipe.dart (tambahan)</span></div><pre><code class="language-dart">  /// Kebalikan fromJson: objek menjadi Map yang dapat di-jsonEncode.
+  /// Dipakai untuk menyimpan seluruh resep di database.
+  Map&lt;String, dynamic&gt; toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'cuisine': cuisine,
+      'difficulty': difficulty,
+      'prepTimeMinutes': prepTimeMinutes,
+      'cookTimeMinutes': cookTimeMinutes,
+      'servings': servings,
+      'caloriesPerServing': caloriesPerServing,
+      'rating': rating,
+      'image': image,
+      'ingredients': ingredients,
+      'instructions': instructions,
+    };
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Method toJson pada Recipe</span>
+<p class="text-justify mb-4">Method toJson merupakan kebalikan dari factory fromJson, yaitu mengubah objek Recipe menjadi Map dengan key yang sama seperti JSON dari server. Map ini kemudian diubah menjadi teks dengan jsonEncode, sehingga seluruh data resep, termasuk bahan dan langkah memasak, dapat disimpan dalam satu kolom database.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.3 Model Favorite</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/models/favorite.dart (versi awal)</span></div><pre><code class="language-dart">import 'dart:convert';
+
+import 'package:resepku/models/recipe.dart';
+
+/// Satu resep favorit beserta waktu disimpan.
+class Favorite {
+  const Favorite({
+    required this.recipe,
+    required this.savedAt,
+  });
+
+  final Recipe recipe;
+  final DateTime savedAt;
+
+  /// Objek -&gt; satu baris tabel. Key Map = nama kolom.
+  Map&lt;String, Object?&gt; toMap() {
+    return {
+      'id': recipe.id,
+      'name': recipe.name,
+      'data': jsonEncode(recipe.toJson()), // seluruh resep
+      // SQLite tidak punya tipe tanggal: simpan milidetik
+      'saved_at': savedAt.millisecondsSinceEpoch,
+    };
+  }
+
+  /// Satu baris tabel -&gt; objek. Kebalikan toMap.
+  factory Favorite.fromMap(Map&lt;String, Object?&gt; map) {
+    final json = jsonDecode(map['data'] as String);
+    return Favorite(
+      recipe: Recipe.fromJson(json as Map&lt;String, dynamic&gt;),
+      savedAt: DateTime.fromMillisecondsSinceEpoch(map['saved_at'] as int),
+    );
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Model Favorite</span>
+<p class="text-justify mb-4">Class Favorite membungkus satu Recipe beserta waktu resep tersebut disimpan. Method toMap mengubah objek menjadi satu baris tabel dengan key yang sama dengan nama kolom. Seluruh resep disimpan sebagai teks JSON pada kolom data, dan karena SQLite tidak memiliki tipe tanggal, waktu disimpan sebagai angka milidetik melalui millisecondsSinceEpoch. Factory fromMap melakukan proses sebaliknya, yaitu mengubah satu baris tabel menjadi objek Favorite.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.4 FavoriteDatabase Versi 1</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (versi 1)</span></div><pre><code class="language-dart">import 'package:path/path.dart' as p;
+import 'package:resepku/models/favorite.dart';
+import 'package:sqflite/sqflite.dart';
+
+/// Kontrak penyimpanan favorit (Create, Read, Delete).
+/// FavoriteProvider hanya mengenal kontrak ini, bukan SQLite secara langsung.
+abstract interface class FavoriteStore {
+  Future&lt;List&lt;Favorite&gt;&gt; getAll();
+  Future&lt;void&gt; insert(Favorite favorite);
+  Future&lt;void&gt; delete(int id);
+}
+
+/// Implementasi FavoriteStore dengan SQLite (package sqflite).
+class FavoriteDatabase implements FavoriteStore {
+  /// factory dan path dapat diganti dari luar, misalnya saat pengujian.
+  FavoriteDatabase({DatabaseFactory? factory, String? path})
+      : _factory = factory ?? databaseFactorySqflitePlugin,
+        _path = path;
+
+  static const _table = 'favorites';
+
+  /// Naikkan angka ini setiap kali struktur tabel berubah.
+  static const _version = 1;
+
+  final DatabaseFactory _factory;
+  final String? _path; // null = file resepku.db di folder database aplikasi
+  Database? _db;
+
+  // Dibuka sekali saat pertama dibutuhkan, lalu dipakai ulang
+  Future&lt;Database&gt; get _database async =&gt; _db ??= await _open();
+
+  Future&lt;Database&gt; _open() async {
+    final path =
+        _path ?? p.join(await _factory.getDatabasesPath(), 'resepku.db');
+    return _factory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: _version,
+        onCreate: _onCreate,
+      ),
+    );
+  }
+
+  // Dipanggil sekali ketika file database belum ada (instalasi baru)
+  Future&lt;void&gt; _onCreate(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE $_table (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        data TEXT NOT NULL,
+        saved_at INTEGER NOT NULL
+      )
+    ''');
+  }
+
+  // READ: semua favorit, yang terbaru disimpan di atas
+  @override
+  Future&lt;List&lt;Favorite&gt;&gt; getAll() async {
+    final db = await _database;
+    final rows = await db.query(_table, orderBy: 'saved_at DESC');
+    return rows.map(Favorite.fromMap).toList();
+  }
+
+  // CREATE: id yang sudah ada diganti, bukan error
+  @override
+  Future&lt;void&gt; insert(Favorite favorite) async {
+    final db = await _database;
+    await db.insert(
+      _table,
+      favorite.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  // DELETE: satu baris berdasarkan id
+  @override
+  Future&lt;void&gt; delete(int id) async {
+    final db = await _database;
+    await db.delete(_table, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future&lt;void&gt; close() async {
+    await _db?.close();
+    _db = null;
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: FavoriteStore dan FavoriteDatabase Versi 1</span>
+<p class="text-justify mb-4">FavoriteStore merupakan abstract interface class yang berperan sebagai kontrak berisi operasi getAll, insert, dan delete. FavoriteProvider hanya mengenal kontrak ini, sehingga cara penyimpanannya dapat diganti tanpa mengubah provider. FavoriteDatabase mengimplementasikan kontrak tersebut menggunakan SQLite. Database dibuka sekali saat pertama dibutuhkan melalui operator ??=, lalu objeknya dipakai ulang. Lokasi file resepku.db diambil dari getDatabasesPath() dan digabungkan dengan p.join, sedangkan DatabaseFactory dan path dapat diganti dari luar untuk keperluan pengujian.</p>
+<p class="text-justify mb-4">Callback onCreate dijalankan sekali ketika file database belum ada dan membuat tabel favorites dengan kolom id sebagai primary key, sehingga satu resep hanya dapat tersimpan sekali. Method getAll membaca seluruh favorit dengan urutan saved_at menurun, insert menyimpan favorit dengan ConflictAlgorithm.replace agar id yang sama mengganti baris lama, dan delete menghapus satu baris berdasarkan id. Nilai id dikirim melalui whereArgs, terpisah dari perintah SQL, sehingga aman dari kesalahan tanda petik maupun SQL injection.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.5 FavoriteProvider Memakai Database</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/favorite_provider.dart</span></div><pre><code class="language-dart">import 'dart:collection';
+
+import 'package:flutter/foundation.dart';
+import 'package:resepku/data/favorite_database.dart';
+import 'package:resepku/models/favorite.dart';
+import 'package:resepku/models/recipe.dart';
+
+/// Daftar resep favorit. Isinya disimpan di memori agar widget dapat
+/// membacanya tanpa await, dan setiap perubahan ditulis ke FavoriteStore.
+class FavoriteProvider extends ChangeNotifier {
+  FavoriteProvider(this._store);
+
+  final FavoriteStore _store;
+  List&lt;Favorite&gt; _items = [];
+
+  // Dari luar hanya boleh dibaca, tidak boleh diubah langsung
+  UnmodifiableListView&lt;Favorite&gt; get items =&gt; UnmodifiableListView(_items);
+  int get count =&gt; _items.length;
+
+  bool isFavorite(Recipe recipe) =&gt;
+      _items.any((f) =&gt; f.recipe.id == recipe.id);
+
+  /// Mengisi memori dari penyimpanan saat aplikasi dibuka.
+  Future&lt;void&gt; load() async {
+    _items = await _store.getAll();
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; toggle(Recipe recipe) async {
+    if (isFavorite(recipe)) {
+      _items.removeWhere((f) =&gt; f.recipe.id == recipe.id);
+      notifyListeners(); // tampilan berubah lebih dulu
+      await _store.delete(recipe.id); // lalu ditulis ke database
+    } else {
+      final favorite = Favorite(recipe: recipe, savedAt: DateTime.now());
+      _items.insert(0, favorite); // terbaru di atas, sama dengan urutan query
+      notifyListeners();
+      await _store.insert(favorite);
+    }
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: FavoriteProvider dengan FavoriteStore</span>
+<p class="text-justify mb-4">FavoriteProvider kini menerima FavoriteStore melalui constructor, bukan membuat database sendiri. Daftar favorit tetap disimpan di memori pada _items yang kini berisi objek Favorite, sehingga widget dapat membacanya tanpa await. Getter items mengembalikan UnmodifiableListView agar widget tidak dapat mengubah isi daftar secara langsung. Method load mengisi memori dari database saat aplikasi dibuka, sedangkan toggle mengubah memori dan memanggil notifyListeners terlebih dahulu, baru kemudian menulis perubahan ke database.</p>
+<p class="text-justify mb-4">Karena items berisi Favorite, halaman Favorit disesuaikan dengan mengambil resep melalui item.recipe pada awal itemBuilder. Isi Dismissible, thumbnail, dan SnackBar tidak perlu diubah karena nama variabel recipe tetap sama. Widget lain seperti RecipeTile, RecipeGridCard, DetailPage, dan FavoriteBadgeButton juga tidak berubah karena tetap memakai isFavorite, toggle, dan count.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B.6 Memuat Favorit di main</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/main.dart (potongan)</span></div><pre><code class="language-dart">  final settings = SettingsProvider();
+  final favorites = FavoriteProvider(FavoriteDatabase());
+  await Future.wait([settings.load(), favorites.load()]);</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Memuat Pengaturan dan Favorit Sebelum runApp</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/main.dart (providers)</span></div><pre><code class="language-dart">        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: favorites),</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Pendaftaran Provider dengan Objek yang Sudah Dimuat</span>
+<p class="text-justify mb-4">FavoriteProvider dibuat di main dengan FavoriteDatabase sebagai penyimpanannya. Pengaturan dan favorit dimuat bersamaan menggunakan Future.wait sebelum runApp, sehingga keduanya sudah siap ketika tampilan pertama dibuat. Kedua objek kemudian didaftarkan dengan ChangeNotifierProvider.value.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">Checkpoint 2</h5>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint2_home_favorit.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 2: Tiga Resep Ditandai sebagai Favorit"><span class="text-muted small d-block mt-1">Checkpoint 2: Tiga Resep Ditandai sebagai Favorit</span></div>
+<p class="text-justify mb-4">Tiga resep, yaitu Classic Margherita Pizza, Vegetarian Stir-Fry, dan Chocolate Chip Cookies, ditandai sebagai favorit sehingga ikon hatinya berwarna merah dan badge pada AppBar menunjukkan angka 3.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint2_home_dibuka_ulang.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 2: Home Setelah Aplikasi Dibuka Ulang"><span class="text-muted small d-block mt-1">Checkpoint 2: Home Setelah Aplikasi Dibuka Ulang</span></div>
+<p class="text-justify mb-4">Setelah aplikasi ditutup sepenuhnya lalu dibuka kembali, ketiga resep tetap bertanda favorit dan badge tetap menunjukkan angka 3. Hal ini menunjukkan bahwa favorit berhasil disimpan di database SQLite dan dimuat kembali oleh FavoriteProvider saat aplikasi dibuka.</p>
+</div>
+<h5 class="fw-bold text-secondary mt-5">Bagian C: Catatan Pribadi dan Migrasi ke Versi 2</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C.1 Favorite dengan Catatan</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/models/favorite.dart</span></div><pre><code class="language-dart">/// Satu resep favorit beserta data milik pengguna: catatan dan waktu disimpan.
+class Favorite {
+  const Favorite({
+    required this.recipe,
+    required this.savedAt,
+    this.note = '',
+  });
+
+  final Recipe recipe;
+  final DateTime savedAt;
+  final String note;
+
+  Favorite copyWith({String? note}) {
+    // Objek ini immutable: perubahan menghasilkan objek baru
+    return Favorite(recipe: recipe, savedAt: savedAt, note: note ?? this.note);
+  }
+
+  /// Objek -&gt; satu baris tabel. Key Map = nama kolom.
+  Map&lt;String, Object?&gt; toMap() {
+    return {
+      'id': recipe.id,
+      'name': recipe.name,
+      'data': jsonEncode(recipe.toJson()), // seluruh resep
+      'note': note,
+      // SQLite tidak punya tipe tanggal: simpan milidetik
+      'saved_at': savedAt.millisecondsSinceEpoch,
+    };
+  }
+
+  /// Satu baris tabel -&gt; objek. Kebalikan toMap.
+  factory Favorite.fromMap(Map&lt;String, Object?&gt; map) {
+    final json = jsonDecode(map['data'] as String);
+    return Favorite(
+      recipe: Recipe.fromJson(json as Map&lt;String, dynamic&gt;),
+      note: map['note'] as String? ?? '',
+      savedAt: DateTime.fromMillisecondsSinceEpoch(map['saved_at'] as int),
+    );
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Model Favorite dengan Catatan</span>
+<p class="text-justify mb-4">Model Favorite ditambah field note dengan nilai bawaan string kosong. Karena objek ini immutable, ditambahkan method copyWith yang menghasilkan objek baru dengan catatan yang berbeda. Kolom note juga ditambahkan pada toMap dan fromMap, dengan pembacaan map['note'] as String? ?? '' agar tetap aman apabila nilainya null.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C.2 FavoriteDatabase Versi 2</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (kontrak)</span></div><pre><code class="language-dart">/// Kontrak penyimpanan favorit (Create, Read, Update, Delete).
+/// FavoriteProvider hanya mengenal kontrak ini, bukan SQLite secara langsung.
+abstract interface class FavoriteStore {
+  Future&lt;List&lt;Favorite&gt;&gt; getAll();
+  Future&lt;void&gt; insert(Favorite favorite);
+  Future&lt;void&gt; updateNote(int id, String note);
+  Future&lt;void&gt; delete(int id);
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Operasi updateNote pada FavoriteStore</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (versi dan pembukaan database)</span></div><pre><code class="language-dart">  /// Naikkan angka ini setiap kali struktur tabel berubah.
+  /// Versi 1: id, name, data, saved_at. Versi 2: tambah kolom note.
+  static const _version = 2;
+
+      options: OpenDatabaseOptions(
+        version: _version,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      ),</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Versi 2 dan onUpgrade</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (onCreate, onUpgrade, updateNote)</span></div><pre><code class="language-dart">  // Dipanggil sekali ketika file database belum ada (instalasi baru)
+  Future&lt;void&gt; _onCreate(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE $_table (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        data TEXT NOT NULL,
+        note TEXT NOT NULL DEFAULT '',
+        saved_at INTEGER NOT NULL
+      )
+    ''');
+  }
+
+  // Dipanggil ketika file database sudah ada dengan versi lebih kecil
+  Future&lt;void&gt; _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion &lt; 2) {
+      await db.execute(
+          "ALTER TABLE $_table ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+    }
+    // if (oldVersion &lt; 3) { ... } untuk perubahan berikutnya
+  }
+
+  // UPDATE: hanya kolom note pada baris dengan id tertentu
+  @override
+  Future&lt;void&gt; updateNote(int id, String note) async {
+    final db = await _database;
+    await db.update(
+      _table,
+      {'note': note},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Kolom note, Migrasi, dan Operasi Update</span>
+<p class="text-justify mb-4">Kontrak FavoriteStore ditambah operasi updateNote. Nomor _version dinaikkan menjadi 2, karena sqflite membandingkan nomor versi yang tersimpan di dalam file database setiap kali database dibuka. Kolom note ditambahkan pada CREATE TABLE di onCreate agar instalasi baru langsung mendapat struktur terbaru. Untuk perangkat yang sudah memiliki database versi 1, onCreate tidak dijalankan lagi, sehingga ditambahkan callback onUpgrade yang dijalankan ketika versi file lebih kecil daripada _version.</p>
+<p class="text-justify mb-4">Di dalam onUpgrade, perintah ALTER TABLE ADD COLUMN menambah kolom note tanpa menghapus baris yang sudah ada, dan DEFAULT '' mengisi kolom tersebut pada baris lama. Pengecekan ditulis dengan if berurutan, bukan else, agar pengguna yang melompati beberapa versi tetap menjalankan semua langkah migrasi. Method updateNote menggunakan db.update yang hanya mengubah kolom note pada baris dengan id tertentu.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C.3 updateNote di FavoriteProvider</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/favorite_provider.dart (tambahan)</span></div><pre><code class="language-dart">  Future&lt;void&gt; updateNote(int id, String note) async {
+    final index = _items.indexWhere((f) =&gt; f.recipe.id == id);
+    if (index &lt; 0) return;
+    _items[index] = _items[index].copyWith(note: note);
+    notifyListeners();
+    await _store.updateNote(id, note);
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Method updateNote pada FavoriteProvider</span>
+<p class="text-justify mb-4">Method updateNote mencari posisi favorit berdasarkan id resep. Apabila ditemukan, objek pada posisi tersebut diganti dengan salinan baru hasil copyWith yang berisi catatan baru, lalu notifyListeners dipanggil agar tampilan langsung berubah sebelum catatan disimpan ke database.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C.4 Halaman Favorit dengan Catatan</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (method _editNote)</span></div><pre><code class="language-dart">  Future&lt;void&gt; _editNote(BuildContext context, Favorite item) async {
+    final note = await showDialog&lt;String&gt;(
+      context: context,
+      builder: (context) =&gt; _NoteDialog(initial: item.note),
+    );
+    // null = Batal ditekan; halaman juga dapat sudah ditutup selama menunggu
+    if (note == null || !context.mounted) return;
+    await context
+        .read&lt;FavoriteProvider&gt;()
+        .updateNote(item.recipe.id, note.trim());
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Membuka Dialog dan Menyimpan Catatan</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (itemBuilder)</span></div><pre><code class="language-dart">            itemBuilder: (context, index) {
+              final item = items[index];
+              final recipe = item.recipe;
+              return Dismissible(
+                key: ValueKey(recipe.id),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  color: Colors.red,
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.only(right: 24),
+                  child: const Icon(Icons.delete, color: Colors.white),
+                ),
+                onDismissed: (_) {
+                  favorite.toggle(recipe);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('${recipe.name} dihapus dari favorit')),
+                  );
+                },
+                child: ListTile(
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: RecipeImage(url: recipe.image, cacheWidth: 168),
+                    ),
+                  ),
+                  title: Text(recipe.name),
+                  subtitle: Text(
+                    item.note.isEmpty ? 'Belum ada catatan' : item.note,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: () =&gt; Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =&gt; DetailPage(recipe: recipe),
+                    ),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: 'Catatan',
+                        icon: const Icon(Icons.edit_note),
+                        onPressed: () =&gt; _editNote(context, item),
+                      ),
+                      IconButton(
+                        tooltip: 'Hapus dari favorit',
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () =&gt; favorite.toggle(recipe),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Item Favorit dengan Catatan, Thumbnail, dan Dismissible</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (_NoteDialog)</span></div><pre><code class="language-dart">/// Dialog catatan. StatefulWidget agar dapat membuat dan men-dispose
+/// TextEditingController miliknya sendiri.
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State&lt;_NoteDialog&gt; createState() =&gt; _NoteDialogState();
+}
+
+class _NoteDialogState extends State&lt;_NoteDialog&gt; {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Catatan pribadi'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLines: 3,
+        decoration: const InputDecoration(hintText: 'Contoh: kurangi garam'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () =&gt; Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: () =&gt; Navigator.pop(context, _controller.text),
+          child: const Text('Simpan'),
+        ),
+      ],
+    );
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Dialog Catatan Pribadi</span>
+<p class="text-justify mb-4">Halaman Favorit tetap memakai ListView.separated dengan thumbnail dan Dismissible, tetapi subtitle kini menampilkan catatan, atau teks Belum ada catatan apabila catatan masih kosong. Setiap item dapat diketuk untuk membuka halaman detail, karena data resep lengkap tersedia dari kolom data di database. Pada bagian trailing terdapat tombol catatan dan tombol hapus dari favorit.</p>
+<p class="text-justify mb-4">Method _editNote membuka dialog dengan showDialog&lt;String&gt; dan menunggu hasilnya, yaitu teks catatan ketika Simpan ditekan atau null ketika Batal ditekan. Setelah await, context.mounted diperiksa karena halaman dapat saja sudah ditutup, lalu catatan disimpan melalui updateNote. Dialog dibuat sebagai StatefulWidget terpisah bernama _NoteDialog agar dapat membuat dan membersihkan TextEditingController miliknya sendiri di dalam dispose.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C.5 Mencoba Migrasi</h5>
+<p class="text-justify mb-4">Aplikasi dijalankan ulang tanpa di-uninstall, sehingga database versi 1 yang sudah berisi favorit dibuka dengan versi 2 dan onUpgrade dijalankan. Setelah itu catatan ditambahkan pada salah satu favorit, lalu aplikasi ditutup dan dibuka kembali untuk memastikan catatan tersimpan.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">Checkpoint 3</h5>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint3_favorit_migrasi.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 3: Halaman Favorit Setelah Migrasi"><span class="text-muted small d-block mt-1">Checkpoint 3: Halaman Favorit Setelah Migrasi</span></div>
+<p class="text-justify mb-4">Setelah aplikasi dijalankan dengan database versi 2, ketiga favorit yang disimpan sebelumnya masih tampil di halaman Favorit dengan subtitle Belum ada catatan. Hal ini menunjukkan bahwa onUpgrade berhasil menambah kolom note tanpa menghapus data yang sudah ada.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint3_dialog_catatan.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 3: Dialog Catatan Pribadi"><span class="text-muted small d-block mt-1">Checkpoint 3: Dialog Catatan Pribadi</span></div>
+<p class="text-justify mb-4">Menekan tombol catatan pada Chocolate Chip Cookies menampilkan dialog Catatan pribadi, yang kemudian diisi dengan catatan kurangi garam.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint3_catatan_tersimpan.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 3: Catatan Tampil pada Halaman Favorit"><span class="text-muted small d-block mt-1">Checkpoint 3: Catatan Tampil pada Halaman Favorit</span></div>
+<p class="text-justify mb-4">Setelah tombol Simpan ditekan, subtitle Chocolate Chip Cookies langsung berubah menjadi kurangi garam, sedangkan dua favorit lainnya tetap menampilkan Belum ada catatan.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/checkpoint3_dibuka_ulang.jpg" class="img-fluid border rounded placeholder-box" alt="Checkpoint 3: Halaman Favorit Berisi Catatan Setelah Aplikasi Dibuka Ulang"><span class="text-muted small d-block mt-1">Checkpoint 3: Halaman Favorit Berisi Catatan Setelah Aplikasi Dibuka Ulang</span></div>
+<p class="text-justify mb-4">Setelah aplikasi ditutup dan dibuka kembali, catatan kurangi garam masih tampil pada Chocolate Chip Cookies, yang menunjukkan bahwa operasi Update berhasil menyimpan catatan ke database.</p>
+</div>
+<h5 class="fw-bold text-secondary mt-5">Bagian D: Pengujian</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">D.1 Package untuk Pengujian</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">Terminal</span></div><pre><code class="language-bash">flutter pub add dev:sqflite_common_ffi dev:shared_preferences_platform_interface</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Menambahkan Package Pengujian</span>
+<p class="text-justify mb-4">Package sqflite_common_ffi menyediakan SQLite versi komputer, sedangkan shared_preferences_platform_interface menyediakan SharedPreferences di memori. Awalan dev: memasang keduanya di dev_dependencies karena hanya dipakai saat pengujian, sehingga pengujian penyimpanan dapat dijalankan tanpa emulator.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">D.2 MemoryFavoriteStore</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/fakes.dart</span></div><pre><code class="language-dart">/// FavoriteStore di memori: pengganti SQLite pada widget test.
+class MemoryFavoriteStore implements FavoriteStore {
+  MemoryFavoriteStore([List&lt;Favorite&gt; initial = const []])
+      : _rows = [...initial];
+
+  final List&lt;Favorite&gt; _rows;
+
+  @override
+  Future&lt;List&lt;Favorite&gt;&gt; getAll() async {
+    // Salinan baru, terbaru di atas (sama seperti query di FavoriteDatabase)
+    return [..._rows]..sort((a, b) =&gt; b.savedAt.compareTo(a.savedAt));
+  }
+
+  @override
+  Future&lt;void&gt; insert(Favorite favorite) async {
+    _rows.removeWhere((f) =&gt; f.recipe.id == favorite.recipe.id);
+    _rows.add(favorite);
+  }
+
+  @override
+  Future&lt;void&gt; updateNote(int id, String note) async {
+    final index = _rows.indexWhere((f) =&gt; f.recipe.id == id);
+    if (index &gt;= 0) _rows[index] = _rows[index].copyWith(note: note);
+  }
+
+  @override
+  Future&lt;void&gt; delete(int id) async {
+    _rows.removeWhere((f) =&gt; f.recipe.id == id);
+  }
+}
+
+/// Favorit contoh: resep pertama di fixtures.dart (Classic Margherita Pizza).
+Favorite sampleFavorite({String note = ''}) {
+  final json = (jsonDecode(recipesJson)['recipes'] as List).first
+      as Map&lt;String, dynamic&gt;;
+  return Favorite(
+    recipe: Recipe.fromJson(json),
+    savedAt: DateTime(2026, 10, 1),
+    note: note,
+  );
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: MemoryFavoriteStore</span>
+<p class="text-justify mb-4">MemoryFavoriteStore mengimplementasikan kontrak FavoriteStore dengan menyimpan data di dalam list biasa, sehingga dapat menggantikan SQLite pada widget test. Perilakunya dibuat sama dengan FavoriteDatabase, misalnya getAll mengurutkan favorit terbaru di atas dan insert mengganti favorit dengan id yang sama. Fungsi sampleFavorite membuat contoh favorit dari resep pertama pada data fixtures yang dapat diberi catatan.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">D.3 Memperbaiki Widget Test</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/widget_test.dart (buildApp dan setUp)</span></div><pre><code class="language-dart">// Penyimpanan favorit di memori (fakes.dart), sehingga test tidak membutuhkan
+// SQLite. SettingsProvider membaca SharedPreferences tiruan dari setUp.
+Widget buildApp(
+  http.Client client, {
+  MemoryFavoriteStore? store,
+  SettingsProvider? settings,
+}) {
+  return MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (context) =&gt; settings ?? SettingsProvider()),
+      ChangeNotifierProvider(
+        create: (context) =&gt;
+            FavoriteProvider(store ?? MemoryFavoriteStore())..load(),
+      ),
+      Provider(create: (context) =&gt; RecipeService(client: client)),
+    ],
+    child: const ResepKuApp(),
+  );
+}
+
+void main() {
+  setUp(() {
+    // SharedPreferences di memori, kosong pada awal setiap test
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: buildApp dengan Provider Baru</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/widget_test.dart (test baru)</span></div><pre><code class="language-dart">  testWidgets('Pilihan grid dibaca dari SharedPreferences saat aplikasi dibuka',
+      (tester) async {
+    usePhoneSize(tester);
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData({SettingsProvider.keyGrid: true});
+    final settings = SettingsProvider();
+    await settings.load(); // seperti di main, sebelum runApp
+
+    await tester.pumpWidget(buildApp(okClient(), settings: settings));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RecipeGridCard), findsWidgets);
+    expect(find.byType(RecipeTile), findsNothing);
+  });
+
+  testWidgets('Favorit dan catatan yang tersimpan tampil saat aplikasi dibuka',
+      (tester) async {
+    usePhoneSize(tester);
+    final store = MemoryFavoriteStore([sampleFavorite(note: 'Tambah keju')]);
+
+    await tester.pumpWidget(buildApp(okClient(), store: store));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1'), findsOneWidget); // badge dari data tersimpan
+
+    await tester.tap(find.byTooltip('Favorit saya'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Classic Margherita Pizza'), findsOneWidget);
+    // textContaining: subtitle boleh berisi teks lain, misalnya jumlah dimasak
+    expect(find.textContaining('Tambah keju'), findsOneWidget);
+  });</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Widget Test Pengaturan dan Favorit Tersimpan</span>
+<p class="text-justify mb-4">Fungsi buildApp membangun aplikasi dengan provider tiruan, yaitu SettingsProvider yang membaca SharedPreferences di memori, FavoriteProvider dengan MemoryFavoriteStore, dan RecipeService dengan client palsu. Di dalam setUp, SharedPreferencesAsyncPlatform.instance diganti dengan InMemorySharedPreferencesAsync.empty() agar setiap test dimulai dengan penyimpanan kosong. Test pertama mengisi penyimpanan dengan is_grid bernilai true lalu memastikan Home menampilkan RecipeGridCard, sedangkan test kedua mengisi MemoryFavoriteStore dengan satu favorit bercatatan lalu memastikan badge bernilai 1 dan catatan tampil di halaman Favorit.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">D.4 Unit Test SettingsProvider dan FavoriteDatabase</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/settings_provider_test.dart</span></div><pre><code class="language-dart">void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  test('pembukaan pertama: tampilan list dan tema terang', () async {
+    final settings = SettingsProvider();
+    await settings.load();
+    expect(settings.isGrid, isFalse);
+    expect(settings.isDark, isFalse);
+    expect(settings.themeMode, ThemeMode.light);
+  });
+
+  test('nilai tetap ada setelah dibuka ulang', () async {
+    await SettingsProvider().setGrid(true);
+    // Objek baru = aplikasi dibuka ulang: field kosong, nilai dibaca lagi
+    final reopened = SettingsProvider();
+    await reopened.load();
+    expect(reopened.isGrid, isTrue);
+  });
+
+  test('membaca data yang sudah tersimpan sebelumnya', () async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData({SettingsProvider.keyDark: true});
+    final settings = SettingsProvider();
+    await settings.load();
+    expect(settings.themeMode, ThemeMode.dark);
+  });
+
+  test('setDark memberi tahu listener', () async {
+    final settings = SettingsProvider();
+    var notified = 0;
+    settings.addListener(() =&gt; notified++);
+    await settings.setDark(true);
+    expect(settings.isDark, isTrue);
+    expect(notified, 1);
+  });
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Unit Test SettingsProvider</span>
+<p class="text-justify mb-4">Unit test SettingsProvider memakai SharedPreferences di memori. Pengujian memastikan nilai bawaan pada pembukaan pertama, nilai yang tetap terbaca setelah objek SettingsProvider baru dibuat sebagai tiruan aplikasi yang dibuka ulang, pembacaan data yang sudah tersimpan sebelumnya, serta pemanggilan notifyListeners ketika mode gelap diubah.</p>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/favorite_database_test.dart</span></div><pre><code class="language-dart">void main() {
+  sqfliteFfiInit(); // SQLite versi komputer
+
+  late FavoriteDatabase db;
+
+  // Database di memori: setiap test mulai dari kosong
+  setUp(() =&gt; db = FavoriteDatabase(
+      factory: databaseFactoryFfi, path: inMemoryDatabasePath));
+  tearDown(() =&gt; db.close());
+
+  test('insert lalu getAll, yang terbaru di atas', () async {
+    await db.insert(favRendang);
+    await db.insert(favSoto);
+    final all = await db.getAll();
+    expect(all.map((f) =&gt; f.recipe.name), ['Soto Padang', 'Rendang']);
+  });
+
+  test('resep tersimpan utuh, termasuk bahan dan langkah', () async {
+    await db.insert(favRendang);
+    final saved = (await db.getAll()).single;
+    expect(saved.recipe.ingredients, rendang.ingredients);
+    expect(saved.recipe.instructions, hasLength(2));
+    expect(saved.savedAt, DateTime(2026, 10, 1));
+  });
+
+  test('insert id yang sama mengganti baris lama', () async {
+    await db.insert(favRendang);
+    await db.insert(favRendang.copyWith(note: 'versi baru'));
+    final all = await db.getAll();
+    expect(all, hasLength(1));
+    expect(all.single.note, 'versi baru');
+  });
+
+  test('updateNote dan delete', () async {
+    await db.insert(favRendang);
+    await db.updateNote(1, 'Kurangi santan');
+    expect((await db.getAll()).first.note, 'Kurangi santan');
+    await db.delete(1);
+    expect(await db.getAll(), isEmpty);
+  });
+
+  test('migrasi versi 1 ke 2 tidak menghapus data', () async {
+    final dir = await Directory.systemTemp.createTemp('resepku_test');
+    final path = p.join(dir.path, 'lama.db');
+
+    // 1. Tabel versi 1 dibuat manual, tanpa kolom note, lalu diisi satu baris
+    final old = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, version) =&gt; db.execute(
+          'CREATE TABLE favorites (id INTEGER PRIMARY KEY, name TEXT NOT NULL, '
+          'data TEXT NOT NULL, saved_at INTEGER NOT NULL)',
+        ),
+      ),
+    );
+    // Hanya kolom versi 1: toMap terbaru bisa berisi kolom baru (note, cooked_count, ...)
+    final row = favRendang.toMap();
+    await old.insert('favorites', {
+      for (final column in ['id', 'name', 'data', 'saved_at']) column: row[column],
+    });
+    await old.close();
+
+    // 2. File yang sama dibuka oleh FavoriteDatabase versi 2 -&gt; onUpgrade
+    final upgraded = FavoriteDatabase(factory: databaseFactoryFfi, path: path);
+    final all = await upgraded.getAll();
+    expect(all.single.recipe.name, 'Rendang'); // data lama tetap ada
+    expect(all.single.note, ''); // kolom baru berisi DEFAULT
+
+    await upgraded.updateNote(1, 'Pedas');
+    expect((await upgraded.getAll()).single.note, 'Pedas');
+
+    await upgraded.close();
+    await dir.delete(recursive: true);
+  });
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Unit Test FavoriteDatabase</span>
+<p class="text-justify mb-4">Unit test FavoriteDatabase menggunakan SQLite versi komputer melalui sqfliteFfiInit dan databaseFactoryFfi, dengan database di memori melalui inMemoryDatabasePath sehingga setiap test dimulai dari kosong. Pengujian mencakup urutan hasil getAll, kelengkapan data resep yang tersimpan, penggantian baris dengan id yang sama, operasi updateNote dan delete, serta migrasi. Pada pengujian migrasi, tabel versi 1 dibuat secara manual di file sementara dan diisi satu baris, lalu file yang sama dibuka dengan FavoriteDatabase sehingga onUpgrade dijalankan. Data lama dipastikan tetap ada, dan kolom note berisi nilai DEFAULT yang kemudian dapat diubah.</p>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">Terminal</span></div><pre><code class="language-bash">flutter test</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Menjalankan Seluruh Test</span>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/flutter_test.png" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Output flutter test"><span class="text-muted small d-block mt-1">Hasil Tampilan: Output flutter test</span></div>
+<p class="text-justify mb-4">Seluruh widget test dan unit test berhasil dijalankan dan diakhiri dengan pesan All tests passed, termasuk pengujian migrasi database dan pengujian SettingsProvider, tanpa membutuhkan emulator.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">D.5 Menguji Aplikasi</h5>
+<div class="table-responsive mb-4"><table class="table table-bordered align-middle"><thead class="table-dark"><tr><th class="text-center">No</th><th>Skenario</th><th>Hasil yang Diharapkan</th><th class="text-center">Sesuai?</th></tr></thead><tbody><tr><td class="text-center">1</td><td>Aktifkan mode gelap, tutup dan buka aplikasi</td><td>Aplikasi langsung tampil gelap, tanpa berkedip terang</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">2</td><td>Tekan tombol grid di AppBar, tutup dan buka aplikasi</td><td>Tampilan grid tetap aktif</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">3</td><td>Tandai dua resep, tutup dan buka aplikasi</td><td>Ikon hati dan badge tetap</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">4</td><td>Tulis catatan pada satu favorit, tutup dan buka aplikasi</td><td>Catatan tetap ada</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">5</td><td>Buka detail resep dari halaman Favorit</td><td>Bahan dan langkah memasak tampil lengkap</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">6</td><td>Hapus favorit dari halaman Detail</td><td>Hilang juga dari halaman Favorit dan badge berkurang</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr><tr><td class="text-center">7</td><td>Mode pesawat, lalu buka halaman Favorit</td><td>Favorit tetap tampil (data lokal, tidak butuh internet)</td><td class="text-center"><span class="text-success fw-bold">&#10003;</span></td></tr></tbody></table></div>
+<p class="text-justify mb-4">Ketujuh skenario memberikan hasil sesuai dengan yang diharapkan. Pengaturan, favorit, dan catatan tetap tersimpan setelah aplikasi ditutup, dan halaman Favorit tetap dapat dibuka dalam mode pesawat karena datanya berasal dari database di perangkat.</p>
+</div>
+<h4 class="fw-bold text-primary border-bottom pb-2 mt-5">3. Pertanyaan Analisis</h4>
+<p class="text-justify mb-4"><b>1. Alasan pemilihan SharedPreferencesAsync dan SQLite.</b> Pengaturan hanya terdiri dari beberapa nilai kecil yang berdiri sendiri, seperti boolean mode gelap dan tampilan grid, sehingga cukup disimpan sebagai pasangan key dan value tanpa struktur maupun query. SharedPreferencesAsync sesuai untuk kebutuhan ini karena ringan dan mudah dibaca saat aplikasi dibuka. Sebaliknya, favorit merupakan kumpulan data yang terus bertambah, dan setiap favorit memuat resep lengkap, catatan, serta waktu disimpan. Data seperti ini membutuhkan operasi Create, Read, Update, dan Delete pada baris tertentu, pengurutan, kunci unik berdasarkan id, serta migrasi struktur tabel. Apabila favorit disimpan di SharedPreferences, seluruh daftar harus diubah menjadi satu teks panjang dan ditulis ulang setiap kali satu favorit berubah, sehingga SQLite lebih tepat digunakan.</p>
+<p class="text-justify mb-4"><b>2. Urutan notifyListeners sebelum await setBool.</b> Kelebihannya, tampilan langsung berubah ketika switch atau tombol ditekan tanpa menunggu proses penulisan ke penyimpanan selesai, sehingga aplikasi terasa responsif. Risikonya, apabila penulisan ke penyimpanan gagal, tampilan sudah menunjukkan nilai baru padahal nilai tersebut tidak tersimpan. Pengguna tidak mendapat pemberitahuan apa pun, dan ketika aplikasi dibuka kembali, pengaturan akan kembali ke nilai lama sehingga terjadi ketidaksesuaian antara yang terlihat dan yang tersimpan. Hal ini dapat dicegah dengan menangkap error menggunakan try/catch, lalu mengembalikan nilai field dan memanggil notifyListeners kembali.</p>
+<p class="text-justify mb-4"><b>3. Kolom note hanya ditambahkan di onCreate tanpa menaikkan _version.</b> Pada perangkat yang sudah memiliki database versi 1, file database sudah ada dan nomor versinya sama dengan _version, sehingga onCreate maupun onUpgrade tidak dijalankan. Akibatnya kolom note tidak pernah dibuat, dan menyimpan catatan akan gagal dengan DatabaseException no such column: note, sementara pada instalasi baru aplikasi berjalan normal. Meminta pengguna meng-uninstall aplikasi bukan solusi yang tepat karena uninstall menghapus seluruh data di perangkat, termasuk favorit dan catatan yang sudah dikumpulkan pengguna. Pada aplikasi sungguhan, pembaruan aplikasi dari store juga tidak menghapus data lama, sehingga perubahan struktur tabel harus ditangani melalui migrasi yang tetap mempertahankan data.</p>
+<p class="text-justify mb-4"><b>4. Keuntungan FavoriteProvider menerima FavoriteStore.</b> Karena FavoriteProvider hanya bergantung pada kontrak FavoriteStore, implementasi penyimpanannya dapat diganti tanpa mengubah kode provider. Pada aplikasi, provider menerima FavoriteDatabase yang menyimpan data di SQLite, sedangkan pada widget test, fungsi buildApp memberikan MemoryFavoriteStore yang menyimpan data di memori. Dengan cara ini, widget test tidak membutuhkan plugin sqflite yang tidak tersedia di lingkungan flutter test, berjalan lebih cepat, dan hasilnya konsisten. Data awal juga dapat disiapkan dengan mudah, misalnya satu favorit dengan catatan Tambah keju, sehingga dapat diuji apakah data yang tersimpan benar-benar tampil saat aplikasi dibuka.</p>
+<p class="text-justify mb-4"><b>5. Bagian yang tetap berfungsi tanpa internet.</b> Dalam mode pesawat, bagian yang datanya tersimpan di perangkat tetap berfungsi, yaitu halaman Favorit beserta catatannya, badge jumlah favorit, pengaturan mode gelap dan tampilan grid, serta halaman detail yang dibuka dari halaman Favorit, karena bahan dan langkah memasak ikut tersimpan sebagai JSON di kolom data. Sebaliknya, daftar resep di halaman Home tidak dapat dimuat dan menampilkan ErrorView, karena data tersebut diambil dari server dummyjson.com melalui RecipeService. Pencarian resep, penambahan, pengubahan, dan penghapusan resep di server juga tidak berfungsi, dan foto resep yang belum pernah diunduh digantikan gambar placeholder karena foto tetap diambil dari internet.</p>
+<h4 class="fw-bold text-primary border-bottom pb-2 mt-5">4. Latihan</h4>
+<h5 class="fw-bold text-secondary mt-5">Latihan 1: Urutan Favorit yang Tersimpan</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A. Pilihan Urutan di SettingsProvider</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/settings_provider.dart</span></div><pre><code class="language-dart">import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+enum FavoriteSort { newest, name }
+
+/// Pengaturan aplikasi yang disimpan di HP dengan SharedPreferencesAsync.
+class SettingsProvider extends ChangeNotifier {
+  SettingsProvider({SharedPreferencesAsync? prefs})
+      : _prefs = prefs ?? SharedPreferencesAsync();
+
+  static const keyGrid = 'is_grid';
+  static const keyDark = 'is_dark';
+  static const keyFavoriteSort = 'favorite_sort';
+
+  final SharedPreferencesAsync _prefs;
+
+  // Nilai saat ini disimpan di field agar build() dapat membacanya tanpa await
+  bool _isGrid = false;
+  bool _isDark = false;
+  FavoriteSort _favoriteSort = FavoriteSort.newest;
+
+  bool get isGrid =&gt; _isGrid;
+  bool get isDark =&gt; _isDark;
+  FavoriteSort get favoriteSort =&gt; _favoriteSort;
+  ThemeMode get themeMode =&gt; _isDark ? ThemeMode.dark : ThemeMode.light;
+
+  /// Dipanggil sekali di main, sebelum runApp.
+  Future&lt;void&gt; load() async {
+    // null berarti key belum pernah disimpan (pembukaan pertama)
+    _isGrid = await _prefs.getBool(keyGrid) ?? false;
+    _isDark = await _prefs.getBool(keyDark) ?? false;
+    final sortName = await _prefs.getString(keyFavoriteSort);
+    _favoriteSort =
+        FavoriteSort.values.asNameMap()[sortName] ?? FavoriteSort.newest;
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; setGrid(bool value) async {
+    _isGrid = value;
+    notifyListeners(); // tampilan berubah lebih dulu
+    await _prefs.setBool(keyGrid, value); // lalu disimpan
+  }
+
+  Future&lt;void&gt; setDark(bool value) async {
+    _isDark = value;
+    notifyListeners();
+    await _prefs.setBool(keyDark, value);
+  }
+
+  Future&lt;void&gt; setFavoriteSort(FavoriteSort value) async {
+    _favoriteSort = value;
+    notifyListeners();
+    await _prefs.setString(keyFavoriteSort, value.name);
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: SettingsProvider dengan Pilihan Urutan Favorit</span>
+<p class="text-justify mb-4">Enum FavoriteSort dibuat dengan dua pilihan, yaitu newest untuk urutan terbaru disimpan dan name untuk urutan nama A-Z. SettingsProvider ditambah key favorite_sort, field _favoriteSort dengan nilai awal newest, getter favoriteSort, dan method setFavoriteSort. Karena SharedPreferences tidak dapat menyimpan enum secara langsung, nilai disimpan sebagai String melalui setString(key, value.name). Saat load, string tersebut diubah kembali menjadi enum dengan FavoriteSort.values.asNameMap()[nama], dan apabila key belum pernah disimpan, nilai bawaan newest digunakan.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B. PopupMenuButton Urutan di Halaman Favorit</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (method _sorted)</span></div><pre><code class="language-dart">  List&lt;Favorite&gt; _sorted(List&lt;Favorite&gt; items, FavoriteSort sort) {
+    final sorted = [...items];
+    switch (sort) {
+      case FavoriteSort.newest:
+        sorted.sort((a, b) =&gt; b.savedAt.compareTo(a.savedAt));
+      case FavoriteSort.name:
+        sorted.sort((a, b) =&gt; a.recipe.name
+            .toLowerCase()
+            .compareTo(b.recipe.name.toLowerCase()));
+    }
+    return sorted;
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Mengurutkan Salinan Daftar Favorit</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (AppBar dan daftar)</span></div><pre><code class="language-dart">    final settings = context.watch&lt;SettingsProvider&gt;();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Favorit Saya'),
+        actions: [
+          PopupMenuButton&lt;FavoriteSort&gt;(
+            tooltip: 'Urutkan',
+            icon: const Icon(Icons.sort),
+            initialValue: settings.favoriteSort,
+            onSelected: settings.setFavoriteSort,
+            itemBuilder: (context) =&gt; const [
+              PopupMenuItem(
+                value: FavoriteSort.newest,
+                child: Text('Terbaru disimpan'),
+              ),
+              PopupMenuItem(
+                value: FavoriteSort.name,
+                child: Text('Nama A-Z'),
+              ),
+            ],
+          ),
+        ],
+      ),
+
+          // di dalam builder Consumer
+          final items = _sorted(favorite.items, settings.favoriteSort);</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: PopupMenuButton Urutan dan Daftar yang Diurutkan</span>
+<p class="text-justify mb-4">Pada AppBar halaman Favorit ditambahkan PopupMenuButton berisi pilihan Terbaru disimpan dan Nama A-Z. Parameter initialValue menandai pilihan yang sedang aktif, sedangkan onSelected memanggil setFavoriteSort sehingga pilihan langsung tersimpan. Method _sorted membuat salinan daftar dengan [...items] lalu mengurutkannya, karena list milik provider bersifat unmodifiable dan tidak boleh diubah secara langsung. Urutan nama dibandingkan dalam huruf kecil agar huruf besar dan kecil tidak memengaruhi hasil.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan1_menu_urutan.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Menu Urutan pada Halaman Favorit"><span class="text-muted small d-block mt-1">Hasil Tampilan: Menu Urutan pada Halaman Favorit</span></div>
+<p class="text-justify mb-4">Ketika ikon urutkan ditekan, muncul menu berisi pilihan Terbaru disimpan dan Nama A-Z, dengan pilihan Terbaru disimpan sedang aktif. Daftar favorit masih tersusun berdasarkan waktu disimpan.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan1_urutan_nama.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Daftar Favorit dengan Urutan Nama A-Z"><span class="text-muted small d-block mt-1">Hasil Tampilan: Daftar Favorit dengan Urutan Nama A-Z</span></div>
+<p class="text-justify mb-4">Setelah Nama A-Z dipilih, daftar favorit langsung tersusun secara alfabetis, yaitu Chocolate Chip Cookies, Classic Margherita Pizza, lalu Vegetarian Stir-Fry.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan1_dibuka_ulang.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Urutan Tetap Nama A-Z Setelah Aplikasi Dibuka Ulang"><span class="text-muted small d-block mt-1">Hasil Tampilan: Urutan Tetap Nama A-Z Setelah Aplikasi Dibuka Ulang</span></div>
+<p class="text-justify mb-4">Setelah aplikasi ditutup dan dibuka kembali, daftar favorit masih tersusun berdasarkan nama, dan menu urutan menandai Nama A-Z sebagai pilihan aktif. Hal ini menunjukkan bahwa pilihan urutan berhasil disimpan dan dibaca kembali dari SharedPreferencesAsync.</p>
+</div>
+<h5 class="fw-bold text-secondary mt-5">Latihan 2: Hapus Semua Favorit</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A. deleteAll pada Penyimpanan dan clear pada FavoriteProvider</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (tambahan)</span></div><pre><code class="language-dart">abstract interface class FavoriteStore {
+  Future&lt;List&lt;Favorite&gt;&gt; getAll();
+  Future&lt;void&gt; insert(Favorite favorite);
+  Future&lt;void&gt; updateNote(int id, String note);
+  Future&lt;void&gt; incrementCooked(int id);
+  Future&lt;void&gt; delete(int id);
+  Future&lt;void&gt; deleteAll();
+}
+
+  // DELETE: semua baris (tanpa where)
+  @override
+  Future&lt;void&gt; deleteAll() async {
+    final db = await _database;
+    await db.delete(_table);
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Operasi deleteAll pada FavoriteStore dan FavoriteDatabase</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/fakes.dart (tambahan)</span></div><pre><code class="language-dart">  @override
+  Future&lt;void&gt; deleteAll() async {
+    _rows.clear();
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: deleteAll pada MemoryFavoriteStore</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/favorite_provider.dart (tambahan)</span></div><pre><code class="language-dart">  Future&lt;void&gt; clear() async {
+    _items = [];
+    notifyListeners();
+    await _store.deleteAll();
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Method clear pada FavoriteProvider</span>
+<p class="text-justify mb-4">Kontrak FavoriteStore ditambah operasi deleteAll. Pada FavoriteDatabase, operasi ini memanggil db.delete tanpa parameter where sehingga seluruh baris di tabel favorites terhapus, sedangkan pada MemoryFavoriteStore cukup mengosongkan list. FavoriteProvider ditambah method clear yang mengosongkan daftar di memori, memanggil notifyListeners agar tampilan langsung berubah, lalu menghapus seluruh data di penyimpanan.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B. Menu Hapus Semua di Halaman Pengaturan</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/settings_page.dart</span></div><pre><code class="language-dart">import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:resepku/providers/favorite_provider.dart';
+import 'package:resepku/providers/settings_provider.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  Future&lt;void&gt; _confirmClearFavorites(BuildContext context, int count) async {
+    final confirmed = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (dialogContext) =&gt; AlertDialog(
+        title: const Text('Hapus semua favorit?'),
+        content: Text(
+          '$count resep favorit beserta catatannya akan dihapus dari HP.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () =&gt; Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+    await context.read&lt;FavoriteProvider&gt;().clear();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Semua favorit telah dihapus')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch&lt;SettingsProvider&gt;();
+    final favoriteCount = context.watch&lt;FavoriteProvider&gt;().count;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pengaturan')),
+      body: ListView(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode_outlined),
+            title: const Text('Mode gelap'),
+            value: settings.isDark,
+            onChanged: settings.setDark,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.grid_view),
+            title: const Text('Tampilan grid'),
+            subtitle: const Text('Daftar resep ditampilkan dalam dua kolom'),
+            value: settings.isGrid,
+            onChanged: settings.setGrid,
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.delete_sweep_outlined),
+            title: const Text('Hapus semua favorit'),
+            subtitle: Text('$favoriteCount resep favorit tersimpan'),
+            enabled: favoriteCount &gt; 0,
+            onTap: () =&gt; _confirmClearFavorites(context, favoriteCount),
+          ),
+          const Divider(),
+          const ListTile(
+            leading: Icon(Icons.info_outline),
+            title: Text('Pengaturan tersimpan di HP'),
+            subtitle: Text('Pilihan tetap ada walaupun aplikasi ditutup.'),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: SettingsPage dengan Hapus Semua Favorit</span>
+<p class="text-justify mb-4">Halaman Pengaturan ditambah ListTile Hapus semua favorit yang menampilkan jumlah favorit tersimpan. Jumlah ini dibaca dari FavoriteProvider menggunakan context.watch, sehingga selalu sesuai dengan isi database. ListTile dinonaktifkan melalui parameter enabled ketika jumlah favorit nol. Ketika diketuk, method _confirmClearFavorites menampilkan AlertDialog konfirmasi yang menyebutkan jumlah favorit yang akan dihapus. Penghapusan hanya dilakukan apabila pengguna memilih Hapus, lalu SnackBar ditampilkan setelah proses selesai. Pengecekan context.mounted dilakukan setelah setiap await agar context tidak digunakan ketika halaman sudah ditutup.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan2_dialog.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Dialog Konfirmasi Hapus Semua Favorit"><span class="text-muted small d-block mt-1">Hasil Tampilan: Dialog Konfirmasi Hapus Semua Favorit</span></div>
+<p class="text-justify mb-4">Ketika Hapus semua favorit diketuk saat terdapat tiga favorit tersimpan, dialog konfirmasi muncul dengan pesan bahwa 3 resep favorit beserta catatannya akan dihapus dari HP, disertai tombol Batal dan Hapus.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan2_snackbar.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: SnackBar Setelah Semua Favorit Dihapus"><span class="text-muted small d-block mt-1">Hasil Tampilan: SnackBar Setelah Semua Favorit Dihapus</span></div>
+<p class="text-justify mb-4">Setelah Hapus ditekan, SnackBar Semua favorit telah dihapus muncul di bagian bawah layar. Keterangan pada menu berubah menjadi 0 resep favorit tersimpan, dan menu tersebut menjadi nonaktif karena sudah tidak ada favorit yang dapat dihapus.</p>
+</div>
+<h5 class="fw-bold text-secondary mt-5">Latihan 3 (Bonus): Migrasi ke Versi 3</h5>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">A. Kolom cooked_count dan Migrasi Versi 3</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/models/favorite.dart (perubahan)</span></div><pre><code class="language-dart">class Favorite {
+  const Favorite({
+    required this.recipe,
+    required this.savedAt,
+    this.note = '',
+    this.cookedCount = 0,
+  });
+
+  final Recipe recipe;
+  final DateTime savedAt;
+  final String note;
+  final int cookedCount;
+
+  Favorite copyWith({String? note, int? cookedCount}) {
+    // Objek ini immutable: perubahan menghasilkan objek baru
+    return Favorite(
+      recipe: recipe,
+      savedAt: savedAt,
+      note: note ?? this.note,
+      cookedCount: cookedCount ?? this.cookedCount,
+    );
+  }
+
+  // di dalam toMap()
+      'cooked_count': cookedCount,
+
+  // di dalam Favorite.fromMap()
+      cookedCount: map['cooked_count'] as int? ?? 0,</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Field cookedCount pada Favorite</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/data/favorite_database.dart (perubahan)</span></div><pre><code class="language-dart">  /// Naikkan angka ini setiap kali struktur tabel berubah.
+  /// Versi 1: id, name, data, saved_at. Versi 2: tambah kolom note.
+  /// Versi 3: tambah kolom cooked_count.
+  static const _version = 3;
+
+  // di dalam CREATE TABLE pada _onCreate
+        cooked_count INTEGER NOT NULL DEFAULT 0,
+
+  // Dipanggil ketika file database sudah ada dengan versi lebih kecil
+  Future&lt;void&gt; _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion &lt; 2) {
+      await db.execute(
+          "ALTER TABLE $_table ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+    }
+    if (oldVersion &lt; 3) {
+      await db.execute(
+          'ALTER TABLE $_table ADD COLUMN cooked_count INTEGER NOT NULL DEFAULT 0');
+    }
+  }
+
+  // UPDATE: cooked_count bertambah satu di dalam database
+  @override
+  Future&lt;void&gt; incrementCooked(int id) async {
+    final db = await _database;
+    await db.rawUpdate(
+      'UPDATE $_table SET cooked_count = cooked_count + 1 WHERE id = ?',
+      [id],
+    );
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Versi 3, Kolom cooked_count, dan incrementCooked</span>
+<p class="text-justify mb-4">Model Favorite ditambah field cookedCount dengan nilai bawaan 0, termasuk pada copyWith, toMap, dan fromMap. Pada FavoriteDatabase, _version dinaikkan menjadi 3 dan kolom cooked_count ditambahkan pada onCreate untuk instalasi baru. Untuk database lama, onUpgrade ditambah blok if (oldVersion &lt; 3) yang menjalankan ALTER TABLE ADD COLUMN cooked_count dengan nilai DEFAULT 0. Karena pengecekan versi ditulis berurutan, database versi 1 akan menjalankan kedua langkah migrasi sekaligus. Method incrementCooked menggunakan rawUpdate dengan perintah SET cooked_count = cooked_count + 1, sehingga penambahan dilakukan langsung oleh database tanpa perlu membaca nilai lamanya terlebih dahulu.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">B. incrementCooked di FavoriteProvider dan Tombol Sudah Dimasak</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/providers/favorite_provider.dart (tambahan)</span></div><pre><code class="language-dart">  Future&lt;void&gt; incrementCooked(int id) async {
+    final index = _items.indexWhere((f) =&gt; f.recipe.id == id);
+    if (index &lt; 0) return;
+    final item = _items[index];
+    _items[index] = item.copyWith(cookedCount: item.cookedCount + 1);
+    notifyListeners();
+    await _store.incrementCooked(id);
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Method incrementCooked pada FavoriteProvider</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/fakes.dart (tambahan)</span></div><pre><code class="language-dart">  @override
+  Future&lt;void&gt; incrementCooked(int id) async {
+    final index = _rows.indexWhere((f) =&gt; f.recipe.id == id);
+    if (index &gt;= 0) {
+      final row = _rows[index];
+      _rows[index] = row.copyWith(cookedCount: row.cookedCount + 1);
+    }
+  }</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: incrementCooked pada MemoryFavoriteStore</span>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">lib/pages/favorite_page.dart (subtitle dan tombol)</span></div><pre><code class="language-dart">                  isThreeLine: true,
+                  subtitle: Text(
+                    '${item.note.isEmpty ? 'Belum ada catatan' : item.note}\n'
+                    'Dimasak ${item.cookedCount} kali',
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+
+                      IconButton(
+                        tooltip: 'Sudah dimasak',
+                        icon: const Icon(Icons.restaurant),
+                        onPressed: () =&gt; favorite.incrementCooked(recipe.id),
+                      ),</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Jumlah Dimasak dan Tombol Sudah Dimasak</span>
+<p class="text-justify mb-4">FavoriteProvider ditambah method incrementCooked yang menambah cookedCount pada objek di memori melalui copyWith, memanggil notifyListeners, lalu menyimpan perubahan ke database. MemoryFavoriteStore juga ditambah method yang sama agar tetap memenuhi kontrak FavoriteStore. Pada halaman Favorit, subtitle kini menampilkan catatan beserta jumlah resep sudah dimasak, dan pada bagian trailing ditambahkan tombol Sudah dimasak dengan ikon sendok garpu.</p>
+</div>
+<div class="mb-5">
+<h5 class="fw-bold mt-4">C. Unit Test incrementCooked dan deleteAll</h5>
+<div class="code-window mb-1"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-title">test/favorite_database_test.dart (tambahan)</span></div><pre><code class="language-dart">  test('deleteAll menghapus semua favorit', () async {
+    await db.insert(favRendang);
+    await db.insert(favSoto);
+    await db.deleteAll();
+    expect(await db.getAll(), isEmpty);
+  });
+
+  test('incrementCooked menambah jumlah dimasak', () async {
+    await db.insert(favRendang);
+    expect((await db.getAll()).single.cookedCount, 0);
+    await db.incrementCooked(1);
+    await db.incrementCooked(1);
+    expect((await db.getAll()).single.cookedCount, 2);
+  });</code></pre></div><span class="text-muted small d-block text-center mb-3">Kode Program: Unit Test deleteAll dan incrementCooked</span>
+<p class="text-justify mb-4">Dua unit test ditambahkan pada favorite_database_test.dart. Test pertama memastikan deleteAll mengosongkan seluruh favorit, sedangkan test kedua memastikan favorit baru memiliki cookedCount bernilai 0 dan nilainya bertambah menjadi 2 setelah incrementCooked dipanggil dua kali. Pengujian migrasi dari versi 1 yang sudah ada juga tetap lulus, karena database versi 1 kini menjalankan migrasi ke versi 2 dan versi 3 secara berurutan.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan3_dimasak_0.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Favorit Lama Setelah Migrasi Versi 3"><span class="text-muted small d-block mt-1">Hasil Tampilan: Favorit Lama Setelah Migrasi Versi 3</span></div>
+<p class="text-justify mb-4">Setelah aplikasi dijalankan ulang tanpa di-uninstall, favorit lama tetap tampil dengan keterangan Dimasak 0 kali dan catatan yang sudah tersimpan sebelumnya. Hal ini menunjukkan bahwa kolom cooked_count berhasil ditambahkan melalui migrasi tanpa menghilangkan data.</p>
+<div class="text-center mb-3"><img src="images/MobApp/Praktikum9/latihan3_dimasak_bertambah.jpg" class="img-fluid border rounded placeholder-box" alt="Hasil Tampilan: Jumlah Dimasak Bertambah"><span class="text-muted small d-block mt-1">Hasil Tampilan: Jumlah Dimasak Bertambah</span></div>
+<p class="text-justify mb-4">Setelah tombol Sudah dimasak pada Vegetarian Stir-Fry ditekan beberapa kali, keterangannya berubah menjadi Dimasak 5 kali, dan jumlah tersebut tetap tersimpan di database.</p>
+</div>
+<h4 class="fw-bold text-primary border-bottom pb-2 mt-5">5. Kesimpulan</h4>
+<p class="mb-5 text-justify">Berdasarkan praktikum yang telah dilakukan, dapat disimpulkan bahwa pemilihan media penyimpanan lokal perlu disesuaikan dengan jenis datanya. SharedPreferencesAsync tepat digunakan untuk pengaturan kecil berbentuk key dan value seperti mode gelap, tampilan grid, dan urutan favorit, sedangkan SQLite lebih tepat untuk data terstruktur yang terus bertambah dan membutuhkan operasi Create, Read, Update, dan Delete seperti resep favorit beserta catatannya. Perubahan struktur tabel harus dilakukan melalui kenaikan versi dan migrasi pada onUpgrade, sehingga kolom baru dapat ditambahkan tanpa menghapus data yang sudah tersimpan di perangkat pengguna. Pemisahan kontrak FavoriteStore dari implementasinya membuat FavoriteProvider tidak bergantung langsung pada SQLite, sehingga penyimpanan dapat diganti dengan MemoryFavoriteStore saat pengujian, dan seluruh kode penyimpanan dapat diuji tanpa emulator menggunakan SharedPreferences di memori dan sqflite_common_ffi.</p>
+<div><h6 class="fw-bold text-muted mb-2">Teknologi yang digunakan:</h6><span class="badge bg-info text-dark me-1">Flutter</span><span class="badge bg-primary me-1">Dart</span><span class="badge bg-warning text-dark me-1">Provider</span><span class="badge bg-success me-1">SQLite</span><span class="badge bg-secondary me-1">SharedPreferences</span></div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-custom bg-dark text-white py-4 mt-5">
+        <div class="container text-center text-white-50 small">
+            &copy; 2025 Rizan Oesvan Idrati. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dart.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
